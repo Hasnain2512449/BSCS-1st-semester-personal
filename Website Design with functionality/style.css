@@ -1,0 +1,370 @@
+:root {
+    --gold: #d4af37;
+    --dark-bg: #1a1a1a;
+    --light-bg: #fdfdfd;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    transition: 0.3s;
+}
+
+/* Theme Switching */
+.light-theme {
+    background-color: var(--light-bg);
+    color: #333;
+}
+
+.dark-theme {
+    background-color: var(--dark-bg);
+    color: white;
+}
+
+/* HEADER */
+.header-section {
+    background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=2072&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 70vh;
+    display: flex;
+}
+
+.header-overlay {
+    background: rgba(0, 0, 0, 0.65);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.header-overlay h1 {
+    font-size: 4rem;
+    margin: 0;
+    letter-spacing: 4px;
+}
+
+.tagline {
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin: 10px 0;
+}
+
+.explore-btn {
+    background: var(--gold);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* NAVBAR */
+.navbar {
+    padding: 15px 5%;
+    background: #222;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* --- PRODUCT GRID WITH DOODLE BACKGROUND --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 60px 5%;
+    /* This creates the plain background with black-lined bakery items (doodles) */
+    background-image: url('https://www.transparenttextures.com/patterns/p6.png');
+    background-color: rgba(212, 175, 55, 0.18);
+}
+
+/* --- CARD DESIGN & HAND CURSOR --- */
+.card {
+    background: rgba(253, 211, 85, 0.18);
+    color: rgba(52, 19, 19, 0.18);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s ease;
+    border: 2px solid transparent;
+    cursor: grab;
+    /* This shows the "Hand" cursor */
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+/* Closes hand on click */
+
+/* ... scroll down past your Header and Navbar styles ... */
+
+/* --- BUTTON HOVER & CLICK EFFECTS --- */
+.add-btn,
+.buy-btn {
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    flex: 1;
+    border-radius: 8px;
+    font-weight: bold;
+    /* This makes the animation smooth */
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Add the hover and active (click) states right below */
+.add-btn:hover,
+.buy-btn:hover {
+    transform: scale(1.08);
+    filter: brightness(1.2);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.add-btn:active,
+.buy-btn:active {
+    transform: scale(0.95);
+}
+
+/* ... paste the Shine Effect and Keyframes here ... */
+
+/* HOVER EFFECT: Changes item frame background based on theme */
+.light-theme .card:hover {
+    background: #fff9e6;
+    /* Soft golden tint frame */
+    border-color: var(--gold);
+    transform: translateY(-10px);
+}
+
+.dark-theme .card:hover {
+    background: #2a2a2a;
+    /* Dark grey frame */
+    border-color: var(--gold);
+    color: white;
+    /* Make text readable on dark hover */
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 20px;
+    text-align: center;
+}
+
+.price {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.add-btn {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    flex: 1;
+    border-radius: 5px;
+}
+
+.buy-btn {
+    background: var(--gold);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    flex: 1;
+    border-radius: 5px;
+}
+/* This makes the cards dark by default when in dark mode */
+.dark-theme .card {
+    background-color: #252525;
+    /* Darker frame */
+    color: #eeeeee;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+}
+
+/* Hover effect specifically for Dark Mode */
+.dark-theme .card:hover {
+    background-color: #1a1a1a;
+    /* Even darker on hover */
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+}
+
+/* --- CUSTOM MODAL STYLES --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    /* Blurs the background */
+    display: none;
+    /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    transition: opacity 0.3s ease;
+}
+
+.modal-content {
+    background: var(--light-bg);
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 20px;
+    border: 3px solid var(--gold);
+    text-align: center;
+    transform: scale(0.7);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Dark Mode Modal */
+.dark-theme .modal-content {
+    background: #252525;
+    color: white;
+}
+
+.modal-header h2 {
+    color: var(--gold);
+    margin: 10px 0;
+    font-size: 1.5rem;
+}
+
+.modal-icon {
+    font-size: 3rem;
+}
+
+.modal-footer {
+    margin-top: 20px;
+}
+
+.modal-close-btn {
+    background: var(--gold);
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.modal-close-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Class to show the modal */
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+/* --- FOOTER SOCIAL MEDIA STYLES --- */
+.social-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.social-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    background: #333;
+    padding: 10px;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    width: 40px;
+    /* Initially just shows the icon */
+    height: 40px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.social-item .icon {
+    font-weight: bold;
+    color: var(--gold);
+    min-width: 30px;
+    text-align: center;
+}
+
+.social-item .handle {
+    opacity: 0;
+    margin-left: 10px;
+    font-size: 0.9rem;
+    transition: opacity 0.3s ease;
+}
+
+/* Expand the social button on hover to show the handle */
+.social-item:hover {
+    width: 250px;
+    /* Adjust based on text length */
+    background: var(--gold);
+}
+
+.social-item:hover .icon {
+    color: white;
+}
+
+.social-item:hover .handle {
+    opacity: 1;
+    color: white;
+}
+
+/* Ensure card images look good in dark mode */
+.dark-theme .card img {
+    filter: brightness(0.9);
+    /* Slightly dims images so they aren't blinding */
+}
+
+/* TOAST NOTIFICATION */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--gold);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(100px);
+    transition: 0.4s ease;
+    z-index: 2000;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
